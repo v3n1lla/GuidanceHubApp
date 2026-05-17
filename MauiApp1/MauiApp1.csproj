@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFrameworks>net9.0-android;net9.0-ios;net9.0-maccatalyst</TargetFrameworks>
@@ -60,15 +60,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.8" />
+		<PackageReference Include="FirebaseDatabase.net" Version="5.0.0" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="9.0.111" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
 		<PackageReference Include="UraniumUI.Icons.MaterialIcons" Version="2.15.0" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="Pages\ExcuseLetter.xaml.cs">
-	    <DependentUpon>ExcuseLetter.xaml</DependentUpon>
-	  </Compile>
 	  <Compile Update="Pages\StudentDashboard.xaml.cs">
 	    <DependentUpon>StudentDashboard.xaml</DependentUpon>
 	  </Compile>
@@ -76,9 +74,6 @@
 
 	<ItemGroup>
 	  <MauiXaml Update="Pages\Booking.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="Pages\ExcuseLetter.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\ManageSlots.xaml">

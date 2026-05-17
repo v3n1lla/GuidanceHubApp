@@ -1,12 +1,133 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
              x:Class="MauiApp1.Pages.Booking"
              Title="Booking">
-    <VerticalStackLayout>
+    <ScrollView>
+    <VerticalStackLayout Padding="24" Spacing="16">
+
+        
+        <Label
+                Text="Book an Appointment"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#1A56DB, Dark=#3B82F6}"
+                Margin="0,8,0,4" />
+        <Label
+                Text="Fill in the details below to schedule your session."
+                FontSize="13"
+                TextColor="{AppThemeBinding Light=Gray, Dark=#9A9AB0}"
+                Margin="0,0,0,8" />
+
+        
         <Label 
-            Text="Booking"
-            VerticalOptions="Center"  
-            HorizontalOptions="Center" />
+            Text="Full Name" 
+            FontSize="13" 
+            FontAttributes="Bold" 
+            TextColor="{AppThemeBinding Light=#333333, Dark=White}" />
+        <Border 
+            Stroke="{AppThemeBinding Light=#DDDDDD, Dark=#2A2A3A}" 
+            StrokeThickness="1" 
+            StrokeShape="RoundRectangle 8">
+            <Entry
+                    x:Name="NameEntry"
+                    Placeholder="Enter your full name"
+                    Margin="12,8" />
+        </Border>
+
+        
+        <Label 
+            Text="Grade and Section" 
+            FontSize="13" 
+            FontAttributes="Bold" 
+            TextColor="{AppThemeBinding Light=#333333, Dark=White}" />
+        <Border 
+            Stroke="{AppThemeBinding Light=#DDDDDD, Dark=#2A2A3A}" 
+            StrokeThickness="1" 
+            StrokeShape="RoundRectangle 8">
+            <Entry
+                    x:Name="GradeSectionEntry"
+                    Placeholder="e.g. Grade 11 - STEM A"
+                    Margin="12,8" />
+        </Border>
+
+        
+        <Label 
+            Text="Preferred Date" 
+            FontSize="13" 
+            FontAttributes="Bold" 
+            TextColor="{AppThemeBinding Light=#333333, Dark=White}" />
+        <Border 
+            Stroke="{AppThemeBinding Light=#DDDDDD, Dark=#2A2A3A}" 
+            StrokeThickness="1" 
+            StrokeShape="RoundRectangle 8">
+            <DatePicker
+                    x:Name="AppointmentDate"
+                    MinimumDate="{x:Static sys:DateTime.Today}"
+                    Format="MMMM dd, yyyy"
+                    Margin="12,8" />
+        </Border>
+
+       
+        <Label 
+            Text="Preferred Time" 
+            FontSize="13" 
+            FontAttributes="Bold" 
+            TextColor="{AppThemeBinding Light=#333333, Dark=White}" />
+        <Border 
+            Stroke="{AppThemeBinding Light=#DDDDDD, Dark=#2A2A3A}" 
+            StrokeThickness="1" 
+            StrokeShape="RoundRectangle 8">
+            <TimePicker
+                    x:Name="AppointmentTime"
+                    Format="hh:mm tt"
+                    Margin="12,8" />
+        </Border>
+
+        
+        <Label 
+            Text="Reason for Appointment" 
+            FontSize="13" 
+            FontAttributes="Bold" 
+            TextColor="{AppThemeBinding Light=#333333, Dark=White}" />
+        <Border 
+            Stroke="{AppThemeBinding Light=#DDDDDD, Dark=#2A2A3A}" 
+            StrokeThickness="1" 
+            StrokeShape="RoundRectangle 8">
+            <Editor
+                    x:Name="ReasonEditor"
+                    Placeholder="Briefly describe your reason..."
+                    HeightRequest="120"
+                    Margin="12,8" />
+        </Border>
+
+        
+        <Label
+                x:Name="ErrorLabel"
+                Text=""
+                TextColor="Red"
+                FontSize="13"
+                IsVisible="False" />
+
+        
+        <Button
+                Text="Submit"
+                Clicked="OnSubmitClicked"
+                CornerRadius="8"
+                HeightRequest="50"
+                FontAttributes="Bold"
+                FontSize="16"
+                Margin="0,8,0,32">
+            <Button.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#1A56DB" Offset="0.0" />
+                    <GradientStop Color="#3B82F6" Offset="1.0" />
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
+
     </VerticalStackLayout>
+
+    </ScrollView>
 </ContentPage>

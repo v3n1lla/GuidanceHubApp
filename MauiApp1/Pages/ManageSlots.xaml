@@ -3,10 +3,81 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiApp1.Pages.ManageSlots"
              Title="Manage Slots">
-    <VerticalStackLayout>
-        <Label 
-            Text="Manage Slots"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Label
+                Text="My Appointments"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#1A56DB, Dark=#3B82F6}"
+                Margin="0,8,0,4" />
+            <Label
+                Text="Track the status of your booked sessions."
+                FontSize="13"
+                TextColor="{AppThemeBinding Light=Gray, Dark=#9A9AB0}"
+                Margin="0,0,0,8" />
+
+            <CollectionView
+                x:Name="BookingsList"
+                EmptyView="You have no appointments yet.">
+            <CollectionView.ItemTemplate>
+              <DataTemplate>
+                <Border
+                     Stroke="{AppThemeBinding Light=#E8EDF5, Dark=#2A2A3A}"
+                     StrokeThickness="1"
+                     StrokeShape="RoundRectangle 12"
+                     BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E2E}"
+                     Padding="16"
+                     Margin="0,0,0,12">
+            <VerticalStackLayout Spacing="6">
+ 
+                <Grid ColumnDefinitions="*, Auto">         
+                    <Label
+                       Text="{Binding Name}"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}"
+                       Grid.Column="0" />
+
+                  <Border
+                    Grid.Column="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="10,4"
+                    BackgroundColor="{Binding StatusColor}">                                        
+                     
+                      <Label
+                        Text="{Binding Status}"
+                        FontSize="11"
+                        FontAttributes="Bold"
+                        TextColor="White" />
+                         </Border>
+                                </Grid>
+
+                       <Label
+                         Text="{Binding GradeSection}"
+                         FontSize="13"
+                         TextColor="{AppThemeBinding Light=Gray, Dark=#9A9AB0}" />
+                       <Label
+                         Text="{Binding Date, StringFormat='📅 {0:MMMM dd, yyyy}'}"
+                         FontSize="13"
+                         TextColor="{AppThemeBinding Light=#333333, Dark=White}" />
+                       <Label
+                         Text="{Binding TimeDisplay, StringFormat='🕐 {0}'}"
+                         FontSize="13"
+                         TextColor="{AppThemeBinding Light=#333333, Dark=White}" />
+                       <Label
+                         Text="{Binding Reason, StringFormat='📝 {0}'}"
+                         FontSize="13"
+                         TextColor="{AppThemeBinding Light=#555555, Dark=#9A9AB0}" />
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
 </ContentPage>

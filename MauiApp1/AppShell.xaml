@@ -6,14 +6,63 @@
     xmlns:local="clr-namespace:MauiApp1"
     xmlns:pages="clr-namespace:MauiApp1.Pages"
     xmlns:m="clr-namespace:UraniumUI.Icons.MaterialIcons;assembly=UraniumUI.Icons.MaterialIcons"
-    Title="MauiApp1" >
+    Title="MauiApp1" 
+    FlyoutBehavior="Flyout"
+    FlyoutHeaderBehavior="CollapseOnScroll">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="#1A56DB" HeightRequest="180" Padding="24">
+            <VerticalStackLayout VerticalOptions="End" Spacing="4">
+                <Label
+                Text="GuidanceHub"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="White" />
+                <Label
+                Text="student@school.com"
+                FontSize="13"
+                TextColor="#CCE0FF" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
 
-<TabBar>
+    <Shell.FlyoutContent>
+        <VerticalStackLayout Padding="16" Spacing="8">
+
+            <Label
+            Text="MENU"
+            FontSize="11"
+            TextColor="Gray"
+            Margin="0,8,0,4" />
+
+            <Button
+            Text="Settings"
+            HorizontalOptions="Fill"
+            BackgroundColor="Transparent"
+            TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}"
+            FontSize="15"
+            Clicked="OnSettingsClicked" />
+
+            <Button
+            Text="About"
+            HorizontalOptions="Fill"
+            BackgroundColor="Transparent"
+            TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}"
+            FontSize="15"
+            Clicked="OnAboutClicked" />
+
+            <Button
+            Text="Logout"
+            HorizontalOptions="Fill"
+            BackgroundColor="Transparent"
+            TextColor="Red"
+            FontSize="15"
+            Clicked="OnLogoutClicked" />
+
+        </VerticalStackLayout>
+    </Shell.FlyoutContent>
+    
+    <TabBar>
         <ShellContent 
             Title="Home"
             ContentTemplate="{DataTemplate pages:StudentDashboard}">
@@ -47,17 +96,6 @@
                 <FontImageSource 
                     FontFamily="MaterialOutlined"
                     Glyph="{x:Static m:MaterialOutlined.Event_note}"
-                    Color="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
-            </ShellContent.Icon>
-        </ShellContent>
-
-        <ShellContent
-            Title="Forms"
-            ContentTemplate="{DataTemplate pages:ExcuseLetter}">
-            <ShellContent.Icon>
-                <FontImageSource 
-                    FontFamily="MaterialOutlined"
-                    Glyph="{x:Static m:MaterialOutlined.Description}"
                     Color="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
             </ShellContent.Icon>
         </ShellContent>

@@ -15,4 +15,8 @@ public partial class StudentDashboard : ContentPage
     {
         await Shell.Current.GoToAsync("//ManagedSlots");
     }
+    private async void OnBookNowTapped(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//Booking");
+    }
 }

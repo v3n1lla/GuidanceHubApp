@@ -67,7 +67,60 @@
                     </LinearGradientBrush>
                 </Button.Background>
             </Button>
-            
+
+            <VerticalStackLayout
+                Grid.Row="3"
+                Grid.Column="0"
+                Grid.ColumnSpan="4"
+                Padding="4,16,4,8"
+                Spacing="12">
+
+            <HorizontalStackLayout 
+                Spacing="8">
+             <Label 
+                 Text="✦" 
+                 FontSize="18" 
+                 TextColor="#F5A623" 
+                 VerticalOptions="Center" />
+             <Label
+                 Text="Today's Sessions"
+                 FontSize="18"
+                 FontAttributes="Bold"
+                 TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}"
+                 VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+             <Border
+                 Stroke="{AppThemeBinding Light=#E8EDF5, Dark=#2A2A3A}"
+                 StrokeThickness="1"
+                 StrokeShape="RoundRectangle 12"
+                 BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E2E}"
+                 Padding="24">
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+
+             <Label
+                Text="🕐"
+                FontSize="36"
+                HorizontalOptions="Center" />
+             <Label
+                Text="No sessions scheduled for today"
+                FontSize="14"
+                TextColor="{AppThemeBinding Light=Gray, Dark=#9A9AB0}"
+                HorizontalOptions="Center" />
+             <Label
+                Text="Book one now →"
+                FontSize="14"
+                TextColor="#1A56DB"
+                FontAttributes="Bold"
+                HorizontalOptions="Center">
+              <Label.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnBookNowTapped" />
+              </Label.GestureRecognizers>
+                   </Label>
+               </VerticalStackLayout>
+             </Border>
+                
+            </VerticalStackLayout>
         </Grid>
     </ScrollView>
 </ContentPage>

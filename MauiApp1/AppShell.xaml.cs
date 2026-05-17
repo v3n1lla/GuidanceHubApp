@@ -1,10 +1,28 @@
-﻿namespace MauiApp1
+﻿namespace MauiApp1;
+
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    public AppShell()
     {
-        public AppShell()
+        InitializeComponent();
+    }
+
+    private async void OnSettingsClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//Settings");
+    }
+
+    private async void OnAboutClicked(object sender, EventArgs e)
+    {
+        await DisplayAlert("About", "GuidanceApp v1.0\nDeveloped for guidance counseling management.", "OK");
+    }
+
+    private async void OnLogoutClicked(object sender, EventArgs e)
+    {
+        bool confirm = await DisplayAlert("Logout", "Are you sure you want to logout?", "Yes", "No");
+        if (confirm)
         {
-            InitializeComponent();
+            await Shell.Current.GoToAsync("//Login");
         }
     }
 }
