@@ -5,6 +5,8 @@ public partial class AppShell : Shell
     public AppShell()
     {
         InitializeComponent();
+        Routing.RegisterRoute("CounselorDashboard", typeof(CounselorDashboard));
+        Routing.RegisterRoute("Login", typeof(LoginPage));
     }
 
     private async void OnSettingsClicked(object sender, EventArgs e)

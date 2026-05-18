@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.CounselorDashboard"
+             Title="Counselor Dashboard"
+             BackgroundColor="{AppThemeBinding Light=#F0F4FF, Dark=#12121E}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <!-- Header -->
+            <Label
+                Text="Counselor Dashboard"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#1A56DB, Dark=#3B82F6}"
+                Margin="0,8,0,4" />
+            <Label
+                Text="Manage student appointment requests."
+                FontSize="13"
+                TextColor="{AppThemeBinding Light=Gray, Dark=#9A9AB0}"
+                Margin="0,0,0,8" />
+
+            <!-- Bookings List -->
+            <CollectionView
+                x:Name="BookingsList"
+                EmptyView="No appointment requests yet.">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Stroke="{AppThemeBinding Light=#E8EDF5, Dark=#2A2A3A}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E2E}"
+                            Padding="16"
+                            Margin="0,0,0,12">
+                            <VerticalStackLayout Spacing="6">
+
+                                <!-- Name and Status Row -->
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Label
+                                        Text="{Binding Name}"
+                                        FontSize="15"
+                                        FontAttributes="Bold"
+                                        TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}"
+                                        Grid.Column="0" />
+                                    <Border
+                                        Grid.Column="1"
+                                        StrokeShape="RoundRectangle 12"
+                                        Stroke="Transparent"
+                                        Padding="10,4"
+                                        BackgroundColor="{Binding StatusColor}">
+                                        <Label
+                                            Text="{Binding Status}"
+                                            FontSize="11"
+                                            FontAttributes="Bold"
+                                            TextColor="White" />
+                                    </Border>
+                                </Grid>
+
+                                <Label
+                                    Text="{Binding GradeSection}"
+                                    FontSize="13"
+                                    TextColor="{AppThemeBinding Light=Gray, Dark=#9A9AB0}" />
+                                <Label
+                                    Text="{Binding Date, StringFormat='📅 {0:MMMM dd, yyyy}'}"
+                                    FontSize="13"
+                                    TextColor="{AppThemeBinding Light=#333333, Dark=White}" />
+                                <Label
+                                    Text="{Binding TimeDisplay, StringFormat='🕐 {0}'}"
+                                    FontSize="13"
+                                    TextColor="{AppThemeBinding Light=#333333, Dark=White}" />
+                                <Label
+                                    Text="{Binding Reason, StringFormat='📝 {0}'}"
+                                    FontSize="13"
+                                    TextColor="{AppThemeBinding Light=#555555, Dark=#9A9AB0}" />
+
+                                <!-- Approve and Reject Buttons -->
+                                <Grid ColumnDefinitions="*, *" Margin="0,8,0,0" ColumnSpacing="8">
+                                    <Button
+                                        Text="✅ Approve"
+                                        Grid.Column="0"
+                                        BackgroundColor="#22C55E"
+                                        TextColor="White"
+                                        CornerRadius="8"
+                                        FontSize="13"
+                                        Clicked="OnApproveClicked"
+                                        CommandParameter="{Binding .}" />
+                                    <Button
+                                        Text="❌ Reject"
+                                        Grid.Column="1"
+                                        BackgroundColor="#EF4444"
+                                        TextColor="White"
+                                        CornerRadius="8"
+                                        FontSize="13"
+                                        Clicked="OnRejectClicked"
+                                        CommandParameter="{Binding .}" />
+                                </Grid>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

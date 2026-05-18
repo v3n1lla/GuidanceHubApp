@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.LoginPage"
+             Title="LoginPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32" Spacing="0" VerticalOptions="Center">
+
+            <!-- Logo / Title -->
+            <Label
+                Text="GuidanceApp"
+                FontSize="32"
+                FontAttributes="Bold"
+                TextColor="#1A56DB"
+                HorizontalOptions="Center"
+                Margin="0,60,0,4" />
+            <Label
+                Text="Sign in to your account"
+                FontSize="14"
+                TextColor="Gray"
+                HorizontalOptions="Center"
+                Margin="0,0,0,32" />
+
+            <!-- Toggle Tabs -->
+            <Border
+                StrokeShape="RoundRectangle 12"
+                Stroke="{AppThemeBinding Light=#DDDDDD, Dark=#2A2A3A}"
+                BackgroundColor="{AppThemeBinding Light=#E8EDF5, Dark=#1E1E2E}"
+                Padding="4"
+                Margin="0,0,0,28">
+                <Grid ColumnDefinitions="*, *">
+                    <Button
+                        x:Name="StudentTabBtn"
+                        Text="Student"
+                        Grid.Column="0"
+                        Clicked="OnStudentTabClicked"
+                        CornerRadius="10"
+                        BackgroundColor="#1A56DB"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="14" />
+                    <Button
+                        x:Name="CounselorTabBtn"
+                        Text="Guidance"
+                        Grid.Column="1"
+                        Clicked="OnCounselorTabClicked"
+                        CornerRadius="10"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light=Gray, Dark=#9A9AB0}"
+                        FontSize="14" />
+                </Grid>
+            </Border>
+
+            <!-- Email -->
+            <Label
+                Text="Email"
+                FontSize="13"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#333333, Dark=White}"
+                Margin="0,0,0,4" />
+            <Border
+                Stroke="{AppThemeBinding Light=#DDDDDD, Dark=#2A2A3A}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 8"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E2E}"
+                Margin="0,0,0,16">
+                <Entry
+                    x:Name="EmailEntry"
+                    Placeholder="Enter your email"
+                    PlaceholderColor="{AppThemeBinding Light=Gray, Dark=#9A9AB0}"
+                    TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}"
+                    Keyboard="Email"
+                    Margin="12,8" />
+            </Border>
+
+            <!-- Password -->
+            <Label
+                Text="Password"
+                FontSize="13"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#333333, Dark=White}"
+                Margin="0,0,0,4" />
+            <Border
+                Stroke="{AppThemeBinding Light=#DDDDDD, Dark=#2A2A3A}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 8"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E2E}"
+                Margin="0,0,0,28">
+                <Entry
+                    x:Name="PasswordEntry"
+                    Placeholder="Enter your password"
+                    PlaceholderColor="{AppThemeBinding Light=Gray, Dark=#9A9AB0}"
+                    TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}"
+                    IsPassword="True"
+                    Margin="12,8" />
+            </Border>
+
+            <!-- Error Message -->
+            <Label
+                x:Name="ErrorLabel"
+                Text=""
+                TextColor="Red"
+                FontSize="13"
+                HorizontalOptions="Center"
+                Margin="0,0,0,12"
+                IsVisible="False" />
+
+            <!-- Login Button -->
+            <Button
+                Text="Log In"
+                Clicked="OnLoginClicked"
+                CornerRadius="8"
+                HeightRequest="50"
+                FontAttributes="Bold"
+                FontSize="16"
+                TextColor="White">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#1A56DB" Offset="0.0" />
+                        <GradientStop Color="#3B82F6" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
