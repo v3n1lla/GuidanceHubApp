@@ -2,14 +2,14 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiApp1.LoginPage"
-             Title="LoginPage">
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light=#F0F4FF, Dark=#12121E}">
 
     <ScrollView>
         <VerticalStackLayout Padding="32" Spacing="0" VerticalOptions="Center">
 
-            <!-- Logo / Title -->
             <Label
-                Text="GuidanceApp"
+                Text="GuidanceHub"
                 FontSize="32"
                 FontAttributes="Bold"
                 TextColor="#1A56DB"

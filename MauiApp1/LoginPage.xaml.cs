@@ -5,28 +5,28 @@ namespace MauiApp1;
 public partial class LoginPage : ContentPage
 {
     private readonly FirebaseService _firebaseService;
-    private string _selectedRole = "Student"; // default tab
+    private string _selectedRole = "Student";
+
     public LoginPage()
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
         _firebaseService = new FirebaseService();
     }
 
-    // Switch to Student tab
     private void OnStudentTabClicked(object sender, EventArgs e)
     {
         _selectedRole = "Student";
 
-        // Update tab styles
+        // Student tab - blue
         StudentTabBtn.BackgroundColor = Color.FromArgb("#1A56DB");
         StudentTabBtn.TextColor = Colors.White;
         StudentTabBtn.FontAttributes = FontAttributes.Bold;
 
+        // Counselor tab - inactive
         CounselorTabBtn.BackgroundColor = Colors.Transparent;
         CounselorTabBtn.TextColor = Colors.Gray;
         CounselorTabBtn.FontAttributes = FontAttributes.None;
 
-        // Clear fields
         EmailEntry.Text = string.Empty;
         PasswordEntry.Text = string.Empty;
         ErrorLabel.IsVisible = false;
@@ -36,16 +36,16 @@ public partial class LoginPage : ContentPage
     {
         _selectedRole = "Counselor";
 
-        // Update tab styles
-        CounselorTabBtn.BackgroundColor = Color.FromArgb("#1A56DB");
+        // Counselor tab - yellow
+        CounselorTabBtn.BackgroundColor = Color.FromArgb("#F5A623");
         CounselorTabBtn.TextColor = Colors.White;
         CounselorTabBtn.FontAttributes = FontAttributes.Bold;
 
+        // Student tab - inactive
         StudentTabBtn.BackgroundColor = Colors.Transparent;
         StudentTabBtn.TextColor = Colors.Gray;
         StudentTabBtn.FontAttributes = FontAttributes.None;
 
-        // Clear fields
         EmailEntry.Text = string.Empty;
         PasswordEntry.Text = string.Empty;
         ErrorLabel.IsVisible = false;
@@ -64,28 +64,23 @@ public partial class LoginPage : ContentPage
         }
 
         ErrorLabel.IsVisible = false;
+        string role = await _firebaseService.LoginAsync(email, password);
 
-        try
+        if (role == "Student" && _selectedRole == "Student")
         {
-            string role = await _firebaseService.LoginAsync(email, password);
-
-            if (role == "Student" && _selectedRole == "Student")
-            {
-                await Shell.Current.GoToAsync("//Home");
-            }
-            else if (role == "Counselor" && _selectedRole == "Counselor")
-            {
-                await Shell.Current.GoToAsync("//CounselorDashboard");
-            }
-            else
-            {
-                ErrorLabel.Text = role; // this will show the actual Firebase error
-                ErrorLabel.IsVisible = true;
-            }
+            (Application.Current.MainPage as AppShell)?.SetRole("Student", email);
+            await Shell.Current.GoToAsync("//Home");
         }
-        catch (Exception ex)
+        else if (role == "Counselor" && _selectedRole == "Counselor")
         {
-            ErrorLabel.Text = ex.Message;
+            (Application.Current.MainPage as AppShell)?.SetRole("Counselor", email);
+            await Shell.Current.GoToAsync("//CounselorHome");
+        }
+        else
+        {
+            ErrorLabel.Text = role.Contains("INVALID_EMAIL") ? "Please enter a valid email." :
+                              role.Contains("INVALID_LOGIN_CREDENTIALS") ? "Incorrect email or password." :
+                              "Invalid credentials for selected role.";
             ErrorLabel.IsVisible = true;
         }
     }

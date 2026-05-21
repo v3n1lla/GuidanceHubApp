@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="clr-namespace:UraniumUI.Icons.MaterialIcons;assembly=UraniumUI.Icons.MaterialIcons"
+             x:Class="MauiApp1.SettingsPage"
+             Title="Settings"
+             BackgroundColor="{AppThemeBinding Light=#F0F4FF, Dark=#12121E}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+        Text="Back"
+        Clicked="OnBackClicked"
+        Order="Primary"
+        Priority="0" />
+    </ContentPage.ToolbarItems>
+
+    <VerticalStackLayout Padding="24" Spacing="16">
+
+        <Label
+            Text="Settings"
+            FontSize="22"
+            FontAttributes="Bold"
+            TextColor="{AppThemeBinding Light=#1A56DB, Dark=#3B82F6}"
+            Margin="0,8,0,4" />
+
+        <BoxView
+            HeightRequest="1"
+            BackgroundColor="{AppThemeBinding Light=#DDDDDD, Dark=#2A2A3A}" />
+
+        <!-- Dark Mode Toggle -->
+        <Border
+            BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E2E}"
+            Stroke="{AppThemeBinding Light=#E8EDF5, Dark=#2A2A3A}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 12"
+            Padding="16">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Label
+                    x:Name="ThemeIcon"
+                    FontFamily="MaterialOutlined"
+                    Text="{x:Static m:MaterialOutlined.Dark_mode}"
+                    FontSize="24"
+                    VerticalOptions="Center"
+                    TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}"
+                    Grid.Column="0"
+                    Margin="0,0,16,0" />
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                    <Label
+                        x:Name="ThemeLabel"
+                        Text="Dark Mode"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}" />
+                    <Label
+                        x:Name="ThemeSubLabel"
+                        Text="Switch to dark theme"
+                        FontSize="12"
+                        TextColor="{AppThemeBinding Light=Gray, Dark=#9A9AB0}" />
+                </VerticalStackLayout>
+                <Switch
+                    x:Name="ThemeSwitch"
+                    Grid.Column="2"
+                    VerticalOptions="Center"
+                    Toggled="OnThemeToggled" />
+            </Grid>
+        </Border>
+
+    </VerticalStackLayout>
+
+</ContentPage>

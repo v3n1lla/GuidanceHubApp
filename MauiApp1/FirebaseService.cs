@@ -99,4 +99,29 @@ public class FirebaseService
             Console.WriteLine($"Error updating status: {ex.Message}");
         }
     }
+    public async Task DeleteBookingAsync(BookingModel booking)
+    {
+        try
+        {
+            var bookings = await _client
+                .Child("Bookings")
+                .OnceAsync<BookingModel>();
+
+            var target = bookings.FirstOrDefault(b =>
+                b.Object.Name == booking.Name &&
+                b.Object.Date == booking.Date);
+
+            if (target != null)
+            {
+                await _client
+                    .Child("Bookings")
+                    .Child(target.Key)
+                    .DeleteAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error deleting booking: {ex.Message}");
+        }
+    }
 }

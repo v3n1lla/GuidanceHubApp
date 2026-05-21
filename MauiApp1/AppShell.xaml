@@ -10,6 +10,7 @@
     FlyoutBehavior="Flyout"
     FlyoutHeaderBehavior="CollapseOnScroll">
 
+    <!-- Flyout Header -->
     <Shell.FlyoutHeader>
         <Grid BackgroundColor="#1A56DB" HeightRequest="180" Padding="24">
             <VerticalStackLayout VerticalOptions="End" Spacing="4">
@@ -19,113 +20,144 @@
                     FontAttributes="Bold"
                     TextColor="White" />
                 <Label
-                    Text="student@school.com"
+                    x:Name="FlyoutEmailLabel"
+                    Text=""
                     FontSize="13"
                     TextColor="#CCE0FF" />
             </VerticalStackLayout>
         </Grid>
     </Shell.FlyoutHeader>
 
+    <!-- Flyout Content -->
     <Shell.FlyoutContent>
         <VerticalStackLayout Padding="16" Spacing="4">
 
             <Label
-            Text="MENU"
-            FontSize="11"
-            TextColor="Gray"
-            Margin="0,8,0,8" />
+                Text="MENU"
+                FontSize="11"
+                TextColor="Gray"
+                Margin="0,8,0,8" />
 
-            <!-- Settings -->
-            <Border
-            BackgroundColor="Transparent"
-            StrokeThickness="0"
-            Padding="8,12">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnSettingsClicked" />
-                </Border.GestureRecognizers>
-                <HorizontalStackLayout Spacing="16">
-                    <Label
-                    FontFamily="MaterialOutlined"
-                    Text="{x:Static m:MaterialOutlined.Settings}"
-                    FontSize="22"
-                    VerticalOptions="Center"
-                    TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}" />
-                    <Label
-                    Text="Settings"
-                    FontSize="15"
-                    VerticalOptions="Center"
-                    TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}" />
-                </HorizontalStackLayout>
-            </Border>
+            <!-- STUDENT MENU -->
+            <VerticalStackLayout x:Name="StudentMenu" IsVisible="True" Spacing="4">
+                <Border BackgroundColor="Transparent" StrokeThickness="0" Padding="8,12">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSettingsClicked" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="16">
+                        <Label
+                            FontFamily="MaterialOutlined"
+                            Text="{x:Static m:MaterialOutlined.Settings}"
+                            FontSize="22"
+                            VerticalOptions="Center"
+                            TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}" />
+                        <Label
+                            Text="Settings"
+                            FontSize="15"
+                            VerticalOptions="Center"
+                            TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}" />
+                    </HorizontalStackLayout>
+                </Border>
 
-            <!-- About -->
-            <Border
-            BackgroundColor="Transparent"
-            StrokeThickness="0"
-            Padding="8,12">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnAboutClicked" />
-                </Border.GestureRecognizers>
-                <HorizontalStackLayout Spacing="16">
-                    <Label
-                    FontFamily="MaterialOutlined"
-                    Text="{x:Static m:MaterialOutlined.Info}"
-                    FontSize="22"
-                    VerticalOptions="Center"
-                    TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}" />
-                    <Label
-                    Text="About"
-                    FontSize="15"
-                    VerticalOptions="Center"
-                    TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}" />
-                </HorizontalStackLayout>
-            </Border>
+                <Border BackgroundColor="Transparent" StrokeThickness="0" Padding="8,12">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAboutClicked" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="16">
+                        <Label
+                            FontFamily="MaterialOutlined"
+                            Text="{x:Static m:MaterialOutlined.Info}"
+                            FontSize="22"
+                            VerticalOptions="Center"
+                            TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}" />
+                        <Label
+                            Text="About"
+                            FontSize="15"
+                            VerticalOptions="Center"
+                            TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}" />
+                    </HorizontalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- COUNSELOR MENU -->
+            <VerticalStackLayout x:Name="CounselorMenu" IsVisible="False" Spacing="4">
+                <Border BackgroundColor="Transparent" StrokeThickness="0" Padding="8,12">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSettingsClicked" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="16">
+                        <Label
+                            FontFamily="MaterialOutlined"
+                            Text="{x:Static m:MaterialOutlined.Settings}"
+                            FontSize="22"
+                            VerticalOptions="Center"
+                            TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}" />
+                        <Label
+                            Text="Settings"
+                            FontSize="15"
+                            VerticalOptions="Center"
+                            TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="Transparent" StrokeThickness="0" Padding="8,12">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAboutClicked" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="16">
+                        <Label
+                            FontFamily="MaterialOutlined"
+                            Text="{x:Static m:MaterialOutlined.Info}"
+                            FontSize="22"
+                            VerticalOptions="Center"
+                            TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}" />
+                        <Label
+                            Text="About"
+                            FontSize="15"
+                            VerticalOptions="Center"
+                            TextColor="{AppThemeBinding Light=#1A1A1A, Dark=White}" />
+                    </HorizontalStackLayout>
+                </Border>
+            </VerticalStackLayout>
 
             <!-- Divider -->
             <BoxView
-            HeightRequest="1"
-            BackgroundColor="{AppThemeBinding Light=#DDDDDD, Dark=#2A2A3A}"
-            Margin="8,8" />
+                HeightRequest="1"
+                BackgroundColor="{AppThemeBinding Light=#DDDDDD, Dark=#2A2A3A}"
+                Margin="8,8" />
 
-            <!-- Logout -->
-            <Border
-            BackgroundColor="Transparent"
-            StrokeThickness="0"
-            Padding="8,12">
+            <!-- Logout (shared) -->
+            <Border BackgroundColor="Transparent" StrokeThickness="0" Padding="8,12">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnLogoutClicked" />
                 </Border.GestureRecognizers>
                 <HorizontalStackLayout Spacing="16">
                     <Label
-                    FontFamily="MaterialOutlined"
-                    Text="{x:Static m:MaterialOutlined.Logout}"
-                    FontSize="22"
-                    VerticalOptions="Center"
-                    TextColor="Red" />
+                        FontFamily="MaterialOutlined"
+                        Text="{x:Static m:MaterialOutlined.Logout}"
+                        FontSize="22"
+                        VerticalOptions="Center"
+                        TextColor="Red" />
                     <Label
-                    Text="Logout"
-                    FontSize="15"
-                    VerticalOptions="Center"
-                    TextColor="Red" />
+                        Text="Logout"
+                        FontSize="15"
+                        VerticalOptions="Center"
+                        TextColor="Red" />
                 </HorizontalStackLayout>
             </Border>
 
         </VerticalStackLayout>
     </Shell.FlyoutContent>
 
-    <!-- Login and Counselor outside TabBar -->
+    <!-- Login -->
     <ShellContent
         Route="Login"
         Shell.NavBarIsVisible="False"
+        Shell.FlyoutItemIsVisible="False"
         ContentTemplate="{DataTemplate local:LoginPage}" />
 
-    <ShellContent
-        Route="CounselorDashboard"
-        Shell.NavBarIsVisible="False"
-        ContentTemplate="{DataTemplate local:CounselorDashboard}" />
-
-    <!-- Student tabs -->
-    <TabBar>
+    <!-- Student Tab Bar -->
+    <TabBar x:Name="StudentTabBar" IsVisible="False">
         <ShellContent
             Route="Home"
             Title="Home"
@@ -137,7 +169,6 @@
                     Color="{AppThemeBinding Light=Black, Dark=White}" />
             </ShellContent.Icon>
         </ShellContent>
-
         <ShellContent
             Route="Booking"
             Title="Booking"
@@ -149,7 +180,6 @@
                     Color="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
             </ShellContent.Icon>
         </ShellContent>
-
         <ShellContent
             Route="ManagedSlots"
             Title="Slots"
@@ -159,6 +189,21 @@
                     FontFamily="MaterialOutlined"
                     Glyph="{x:Static m:MaterialOutlined.Event_note}"
                     Color="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
+            </ShellContent.Icon>
+        </ShellContent>
+    </TabBar>
+
+    <!-- Counselor Tab Bar -->
+    <TabBar x:Name="CounselorTabBar" IsVisible="False">
+        <ShellContent
+        Route="CounselorHome"
+        Title="Home"
+        ContentTemplate="{DataTemplate local:CounselorDashboard}">
+            <ShellContent.Icon>
+                <FontImageSource
+                FontFamily="MaterialOutlined"
+                Glyph="{x:Static m:MaterialOutlined.Home}"
+                Color="{AppThemeBinding Light=Black, Dark=White}" />
             </ShellContent.Icon>
         </ShellContent>
     </TabBar>

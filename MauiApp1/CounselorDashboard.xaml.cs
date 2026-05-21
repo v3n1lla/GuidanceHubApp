@@ -49,12 +49,25 @@ public partial class CounselorDashboard : ContentPage
 
         if (booking != null)
         {
-            booking.Status = "Rejected";
-            await _firebaseService.UpdateBookingStatusAsync(booking);
-            await DisplayAlert("Success", $"{booking.Name}'s appointment has been rejected.", "OK");
-            await LoadBookings();
+            bool confirm = await DisplayAlert(
+                "Reject Appointment",
+                $"Are you sure you want to reject {booking.Name}'s appointment?",
+                "Yes", "No");
+
+            if (confirm)
+            {
+                // Delete from Firebase completely
+                await _firebaseService.DeleteBookingAsync(booking);
+
+                await DisplayAlert("Done", $"{booking.Name}'s appointment has been rejected.", "OK");
+
+                // Refresh the list
+                await LoadBookings();
+            }
         }
     }
-
-
+    private void OnHamburgerClicked(object sender, EventArgs e)
+    {
+        Shell.Current.FlyoutIsPresented = true;
+    }
 }
